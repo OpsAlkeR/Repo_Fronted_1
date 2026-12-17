@@ -8,6 +8,16 @@ const registroUsuario = (nombreUsuario, placa) => {
   console.log(`Registro realizado correctamente. Bienvenido ${nombreUsuario}`);
 };
 
+const gestionarCupoTrasIngreso = (nombreUsuario) => {
+  const deseaCupo = prompt(`${nombreUsuario}, ¿deseas parquear? (si / no)`);
+
+  if (deseaCupo && deseaCupo.toLowerCase() === "si") {
+    cuposDisponibles = ingresarCupoParqueadero(nombreUsuario, cuposDisponibles);
+  } else {
+    console.log(`Cupo no ocupado por el momento. Cupos disponibles actuales: ${cuposDisponibles}`);
+  }
+};
+
 const ingresarCupoParqueadero = (nombreUsuario, cuposActuales) => {
   if (cuposActuales > 0) {
     const cuposRestantes = cuposActuales - 1;
@@ -16,16 +26,6 @@ const ingresarCupoParqueadero = (nombreUsuario, cuposActuales) => {
   } else {
     console.log(`No hay disponibilidad de cupos ${nombreUsuario} Salao vuelva mas tarde a ver si sí.`);
     return 0;
-  }
-};
-
-const gestionarCupoTrasIngreso = (nombreUsuario) => {
-  const deseaCupo = prompt(`${nombreUsuario}, ¿deseas parquear? (si / no)`);
-
-  if (deseaCupo && deseaCupo.toLowerCase() === "si") {
-    cuposDisponibles = ingresarCupoParqueadero(nombreUsuario, cuposDisponibles);
-  } else {
-    console.log(`Cupo no ocupado por el momento. Cupos disponibles actuales: ${cuposDisponibles}`);
   }
 };
 
