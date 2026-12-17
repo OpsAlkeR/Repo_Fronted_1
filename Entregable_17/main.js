@@ -23,4 +23,3 @@ console.log(reservaLibros[0]);
 const Recomendado = "Estimado usuario, el libro recomentado por su gran revuelo es: "
 
 console.log(reservaLibros[0] && {Titulo, Autor});
-
